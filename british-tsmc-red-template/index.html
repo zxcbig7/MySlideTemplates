@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中文紅色簡報模板｜Style Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --canvas:#FFFFFF; --card:#F5F6F8; --card-red:#FFF1F2; --text:#1D2939; --muted:#667085; --red:#B51F2E; --red-deep:#8E1722; --border:#E6E8EC; --font:"Noto Sans TC","Microsoft JhengHei",sans-serif; --mono:"IBM Plex Mono",monospace; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--canvas); color:var(--text); font-family:var(--font); }
+    main { width:min(1440px,calc(100% - 80px)); margin:0 auto; padding:64px 0 96px; }
+    header { display:flex; align-items:end; justify-content:space-between; padding-bottom:32px; border-bottom:5px solid var(--red); }
+    h1,h2,h3,p { margin:0; }
+    h1 { font-size:clamp(34px,4vw,58px); font-weight:700; letter-spacing:-.04em; }
+    h1 span { color:var(--red); }
+    .meta,.label,code { font-family:var(--mono); letter-spacing:.08em; }
+    .meta { color:var(--muted); font-size:13px; text-align:right; }
+    section { padding:48px 0; border-bottom:1px solid var(--border); }
+    .heading { display:flex; align-items:baseline; gap:16px; margin-bottom:28px; }
+    .heading b { color:var(--red); font:500 13px var(--mono); letter-spacing:.12em; }
+    h2 { font-size:27px; letter-spacing:-.025em; }
+    h3 { font-size:17px; }
+    .swatches { display:grid; grid-template-columns:repeat(8,1fr); gap:14px; }
+    .chip { height:112px; border:1px solid var(--border); }
+    .swatch h3 { margin-top:11px; }
+    .swatch code { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
+    .swatch small { display:block; margin-top:6px; color:var(--muted); font-size:13px; line-height:1.5; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+    .type-row { padding:20px 0; border-top:1px solid var(--border); }
+    .type-row:first-child { padding-top:0; border-top:0; }
+    .label { display:block; color:var(--red); font-size:12px; }
+    .t-title { margin-top:10px; font-size:48px; font-weight:700; letter-spacing:-.045em; line-height:1.12; }
+    .t-subtitle { margin-top:10px; font-size:30px; font-weight:600; letter-spacing:-.025em; }
+    .t-body { margin-top:10px; font-size:18px; line-height:1.7; }
+    .t-note { margin-top:10px; color:var(--muted); font-size:14px; line-height:1.6; }
+    .spec { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--border); font-size:15px; }
+    .spec b { color:var(--muted); font-weight:500; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { min-height:190px; padding:24px; border:1px solid var(--border); background:var(--card); }
+    .card.emphasis { border-left:5px solid var(--red); background:var(--card-red); }
+    .card h3 { margin-bottom:12px; }
+    .card p { color:var(--muted); font-size:15px; line-height:1.65; }
+    .number { color:var(--red); font-size:42px; font-weight:700; letter-spacing:-.05em; }
+    .preview { display:grid; grid-template-columns:7fr 5fr; gap:20px; min-height:360px; }
+    .preview-main { padding:38px; border:1px solid var(--border); border-top:5px solid var(--red); background:var(--card); }
+    .preview-main h3 { margin-top:18px; font-size:34px; letter-spacing:-.04em; }
+    .preview-main p { max-width:640px; margin-top:20px; color:var(--muted); font-size:17px; line-height:1.7; }
+    .preview-main ul { margin:20px 0 0; padding-left:20px; line-height:1.85; }
+    .preview-side { display:flex; flex-direction:column; justify-content:end; padding:32px; border:1px solid var(--border); border-left:5px solid var(--red); background:var(--card-red); }
+    .preview-side .big { color:var(--red); font-size:80px; font-weight:700; letter-spacing:-.08em; line-height:.9; }
+    .preview-side p { margin-top:18px; color:var(--muted); line-height:1.6; }
+    .examples { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+    .example { aspect-ratio:16/9; overflow:hidden; border:1px solid var(--border); background:var(--canvas); padding:5.5%; position:relative; }
+    .ex-bar { height:5px; width:28%; background:var(--red); }
+    .ex-meta { margin-top:6%; color:var(--muted); font:10px var(--mono); letter-spacing:.08em; }
+    .ex-title { margin-top:3%; color:var(--text); font-size:clamp(17px,2vw,32px); font-weight:700; letter-spacing:-.045em; line-height:1.15; }
+    .ex-cover { display:flex; flex-direction:column; justify-content:center; background:var(--canvas); }
+    .ex-cover .ex-title { font-size:clamp(26px,3.2vw,52px); max-width:80%; }
+    .ex-cover .ex-title span { color:var(--red); }
+    .ex-section { display:flex; flex-direction:column; justify-content:center; }
+    .ex-section .ex-title { font-size:clamp(28px,3.4vw,54px); }
+    .ex-section .ex-line { width:24%; height:7px; margin-top:8%; background:var(--red); }
+    .ex-columns { display:grid; grid-template-columns:1.55fr 1fr; gap:5%; margin-top:7%; }
+    .ex-copy { color:var(--muted); font-size:clamp(8px,.9vw,14px); line-height:1.65; }
+    .ex-card { min-height:100%; padding:12%; border-left:4px solid var(--red); background:var(--card-red); color:var(--text); font-size:clamp(10px,1.05vw,16px); line-height:1.5; }
+    .ex-data { display:grid; grid-template-columns:1fr 1.5fr; gap:8%; align-items:end; height:63%; margin-top:4%; }
+    .ex-number { color:var(--red); font-size:clamp(38px,5.8vw,88px); font-weight:700; letter-spacing:-.08em; line-height:.8; }
+    .ex-number small { font-size:.36em; }
+    .ex-bars { display:flex; align-items:end; gap:8%; height:100%; border-bottom:1px solid var(--text); }
+    .ex-bars i { display:block; width:13%; background:var(--text); }
+    .ex-bars i:nth-child(2),.ex-bars i:nth-child(4) { background:var(--muted); }
+    .ex-bars i:last-child { background:var(--red); }
+    .ex-action { display:grid; grid-template-columns:1fr 1fr; gap:5%; margin-top:7%; }
+    .ex-action article { padding:8%; background:var(--card); font-size:clamp(9px,.95vw,15px); line-height:1.55; }
+    .ex-action article:last-child { border-left:5px solid var(--red); background:var(--card-red); }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th,td { padding:15px 12px; border-bottom:1px solid var(--border); text-align:left; }
+    th { color:var(--muted); font:500 12px var(--mono); letter-spacing:.08em; }
+    td:first-child { font-weight:600; }
+    .good { color:var(--red); font-weight:600; }
+    footer { padding-top:28px; color:var(--muted); font:12px var(--mono); letter-spacing:.08em; }
+    @media(max-width:900px) { main { width:min(100% - 40px,720px); padding-top:36px; } header { align-items:start; flex-direction:column; gap:18px; } .meta { text-align:left; } .swatches { grid-template-columns:repeat(2,1fr); } .grid-2,.cards,.preview,.examples { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>中文簡報模板<span>・</span>Style Guide</h1><p class="meta">白底 / 紅色點綴 / NOTO SANS TC</p></header>
+    <section><div class="heading"><b>01</b><h2>色彩</h2></div><div class="swatches">
+      <article class="swatch"><div class="chip" style="background:#FFFFFF"></div><h3>主底</h3><code>#FFFFFF</code><small>全頁背景</small></article>
+      <article class="swatch"><div class="chip" style="background:#F5F6F8"></div><h3>一般卡片</h3><code>#F5F6F8</code><small>一般內容區</small></article>
+      <article class="swatch"><div class="chip" style="background:#FFF1F2"></div><h3>強調卡片</h3><code>#FFF1F2</code><small>每頁最多一張</small></article>
+      <article class="swatch"><div class="chip" style="background:#1D2939"></div><h3>主要字</h3><code>#1D2939</code><small>標題、主內容</small></article>
+      <article class="swatch"><div class="chip" style="background:#667085"></div><h3>次要字</h3><code>#667085</code><small>說明、來源</small></article>
+      <article class="swatch"><div class="chip" style="background:#B51F2E"></div><h3>主強調</h3><code>#B51F2E</code><small>頁碼、重點、數字</small></article>
+      <article class="swatch"><div class="chip" style="background:#8E1722"></div><h3>次強調</h3><code>#8E1722</code><small>重要層級</small></article>
+      <article class="swatch"><div class="chip" style="background:#E6E8EC"></div><h3>分隔線</h3><code>#E6E8EC</code><small>卡片 1 px 邊線</small></article>
+    </div></section>
+    <section class="grid-2"><div><div class="heading"><b>02</b><h2>中文字體</h2></div>
+      <div class="type-row"><span class="label">頁面標題 / 64–72 PT / 700</span><p class="t-title">先說結論，再說細節</p></div>
+      <div class="type-row"><span class="label">段落標題 / 32–40 PT / 600</span><p class="t-subtitle">一頁只保留一個主觀點</p></div>
+      <div class="type-row"><span class="label">內文 / 22–26 PT / 400</span><p class="t-body">使用 Noto Sans TC。中文內文維持足夠行距，不縮小字體來塞入更多內容。</p></div>
+      <div class="type-row"><span class="label">備註與來源 / 14–16 PT / 400</span><p class="t-note">日期、資料來源、單位、圖表註記。</p></div>
+    </div><div><div class="heading"><b>03</b><h2>版面規格</h2></div>
+      <div class="spec"><b>投影片比例</b><span>16:9 / 1920 × 1080</span></div><div class="spec"><b>安全邊界</b><span>左右 96 px；上下 72 px</span></div><div class="spec"><b>欄距</b><span>24 px</span></div><div class="spec"><b>卡片</b><span>無圓角、無陰影、1 px 邊線</span></div><div class="spec"><b>紅色使用</b><span>單頁面積 ≤ 12%</span></div><div class="spec"><b>圖表</b><span>深色為基準；紅色只標示決策值</span></div>
+    </div></section>
+    <section><div class="heading"><b>04</b><h2>卡片</h2></div><div class="cards">
+      <article class="card"><h3>一般資訊卡</h3><p>底色：#F5F6F8<br>邊線：#E6E8EC / 1 px<br>標題：#1D2939</p></article>
+      <article class="card emphasis"><h3>決策／行動卡</h3><p>底色：#FFF1F2<br>左側紅線：#B51F2E / 5 px<br>每頁最多一張</p></article>
+      <article class="card"><span class="number">42%</span><h3 style="margin-top:16px">關鍵數字</h3><p>數字用紅色；說明用次要字色。</p></article>
+    </div></section>
+    <section><div class="heading"><b>05</b><h2>內容頁範例</h2></div><div class="preview">
+      <article class="preview-main"><span class="label">結論式標題</span><h3>客戶採用率在本季顯著提升</h3><p>標題先說出觀點；內文只保留支撐決策所需的內容。</p><ul><li>第一個支持觀點</li><li>第二個支持觀點</li><li>資料來源或下一步</li></ul></article>
+      <aside class="preview-side"><span class="big">42%</span><p>關鍵數字以紅色呈現；其他資訊保持低調。</p></aside>
+    </div></section>
+    <section><div class="heading"><b>06</b><h2>模板使用範例</h2></div><div class="examples">
+      <article class="example ex-cover"><div class="ex-bar"></div><p class="ex-meta">策略提案 / 2026.08</p><p class="ex-title">用一套規則<br>讓<span>決策</span>更快。</p></article>
+      <article class="example ex-section"><p class="ex-meta">01 — 市場與機會</p><p class="ex-title">先看見<br>真正的問題。</p><div class="ex-line"></div></article>
+      <article class="example"><div class="ex-bar"></div><p class="ex-meta">雙欄內容頁</p><p class="ex-title">使用率在本季<br>明顯提升</p><div class="ex-columns"><p class="ex-copy">重點放在左側。保留三個簡短的支持論點，讓閱讀順序清楚。</p><div class="ex-card">下一步<br><b>擴大高採用率客群</b></div></div></article>
+      <article class="example"><div class="ex-bar"></div><p class="ex-meta">數據頁</p><div class="ex-data"><div><p class="ex-number">42<small>%</small></p><p class="ex-copy" style="margin-top:14px">關鍵指標</p></div><div class="ex-bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:65%"></i><i style="height:73%"></i><i style="height:96%"></i></div></div></article>
+      <article class="example"><div class="ex-bar"></div><p class="ex-meta">行動頁</p><p class="ex-title">本季優先事項</p><div class="ex-action"><article>持續投入<br><b>既有客群</b></article><article>立即行動<br><b>擴大試點</b></article></div></article>
+      <article class="example"><div class="ex-bar"></div><p class="ex-meta">結尾頁</p><p class="ex-title">清楚、克制，<br>留下重點。</p><p class="ex-copy" style="margin-top:12%">聯絡人 / 日期 / 下一步</p></article>
+    </div></section>
+    <section><div class="heading"><b>07</b><h2>使用規則</h2></div><table><thead><tr><th>項目</th><th>設定</th><th>避免</th></tr></thead><tbody>
+      <tr><td>主底</td><td class="good">#FFFFFF</td><td>漸層、深色大面積</td></tr><tr><td>卡片</td><td class="good">淺灰底＋1 px 邊線</td><td>陰影、圓角、過多卡片</td></tr><tr><td>紅色</td><td class="good">一個訊號一個重點</td><td>大紅底、每個標題都紅</td></tr><tr><td>文字</td><td class="good">Noto Sans TC</td><td>混用多種中文字體</td></tr>
+    </tbody></table></section>
+    <footer>中文紅色簡報模板 / v1.0</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+brand:
+  name: 中文紅色簡報模板
+  direction: "白底、紅色點綴、Noto Sans TC"
+  canvas: "#FFFFFF"
+  card: "#F5F6F8"
+  card_emphasis: "#FFF1F2"
+  primary_text: "#1D2939"
+  secondary_text: "#667085"
+  primary_accent: "#B51F2E"
+  secondary_accent: "#8E1722"
+  border: "#E6E8EC"
+typography:
+  display: "Noto Sans TC"
+  body: "Noto Sans TC"
+  labels: "IBM Plex Mono"
+layout:
+  ratio: "16:9"
+  canvas: "1920 x 1080"
+  safe_margin: "左右 96 px；上下 72 px"
+  grid: "12 欄 / 24 px 欄距"
+usage:
+  card: "無圓角、無陰影、1 px 邊線"
+  red: "單頁面積不超過 12%"
